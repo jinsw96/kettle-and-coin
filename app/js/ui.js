@@ -1,7 +1,12 @@
 import {categories,MONTH} from './seed.js';
 import {getState,totals,categoryTotal,storageAvailable,addTransaction,deleteTransaction,setLimit,toggleBill,goalProgress,monthsLeft,allocate} from './store.js';
 import {donut,progress} from './charts.js';
-export const money = n => `${n<0?'−':''}₩${Math.abs(n).toLocaleString('en-US')}`;
+// Household amounts are displayed in whole won.
+const wonFormat = new Intl.NumberFormat('en-US', {maximumFractionDigits: 0});
+export const money = n => {
+  const amount = Math.round(Math.abs(n));
+  return `${n<0 && amount!==0?'−':''}₩${wonFormat.format(amount)}`;
+};
 const escape = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cat = id=>categories.find(c=>c.id===id);
 const dateLabel = date=>new Date(`${date}T12:00:00`).toLocaleDateString('en-US',{month:'short',day:'numeric'});
